@@ -1,107 +1,482 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maddie</title><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f111a">
-<meta name="claude:search" content="Maddie is a phone-friendly glow-up journal with daily spirit habits that fill a lotus, a private reflection box and a 2027 goals list.">
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{box-sizing:border-box;--bg:#fbeef6;--card:#fff;--ink:#361136;--soft:#80567c;--hot:#0f111a;--petal:#efd3e6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#210b24;--card:#341437;--ink:#fbe7f5;--soft:#c99cc2;--hot:#ff6fb7;--petal:#54285a;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#210b24;--card:#341437;--ink:#fbe7f5;--soft:#c99cc2;--hot:#ff6fb7;--petal:#54285a;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
-main{max-width:440px;margin:auto;padding:20px}
-h1{font:400 56px/1 Gloock,Georgia,serif;margin:0}h2{font:400 24px Gloock,Georgia,serif;margin:28px 0 8px}
-p{margin:4px 0;color:var(--soft)}svg{display:block;width:100%;max-width:280px;margin:12px auto}
-path{fill:var(--petal);transition:fill .3s}path.on{fill:var(--hot)}
-label,li{display:flex;gap:12px;align-items:center;background:var(--card);padding:12px 14px;border-radius:14px;margin:8px 0}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);flex:none}
-textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--petal);border-radius:14px;padding:12px}
-ul{list-style:none;padding:0}li span{flex:1;overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--soft)}
-button{font:600 16px Figtree,sans-serif;background:var(--hot);color:var(--bg);border:0;border-radius:14px;padding:12px 16px}
-li button{background:none;color:var(--soft);padding:4px 8px}form{display:flex;gap:8px}
-summary{font:400 20px Gloock,Georgia,serif;cursor:pointer}details{background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}h3{font-size:16px;margin:12px 0 0;color:var(--hot)}details ul{list-style:disc;padding-left:20px;margin:4px 0}details li{display:list-item;background:none;padding:0;margin:4px 0}#say{color:var(--ink);font-weight:600}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Maddie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0a12;
+      --bg-glow: #1d1329;
+      --card: rgba(24, 20, 34, 0.82);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f5eff6;
+      --muted: #9e93a8;
+      --accent: #f06292;
+      --accent-soft: rgba(240, 98, 146, 0.16);
+      --accent-glow: rgba(240, 98, 146, 0.45);
+      --radius: 18px;
+    }
 
-:root,:root:not([data-theme=light]){--bg:#0f111a;--card:#181b29;--ink:#f3f4f8;--soft:#9aa3bd;--hot:#f472b6;--petal:#2a2f45;color-scheme:dark}
-body{background:radial-gradient(circle at top,#1c1f35,#0f111a 60%) fixed}
-header{border:1px solid #f2c46a55;border-radius:22px;padding:20px;background:radial-gradient(ellipse at 100% 0%,#f1b85738,transparent 48%),linear-gradient(135deg,#25213a,#171924 72%);box-shadow:0 18px 45px #05060b88}
-header p{margin-top:10px}label,li,details,textarea,input[type=text]{border:1px solid #2a2f45;border-radius:18px}details li{border:0}
-button,input::file-selector-button{background:linear-gradient(135deg,#f6c768,#ee9c61);color:#241708;border:0;border-radius:99px}
-input::file-selector-button{padding:10px 16px;font:600 15px Figtree,sans-serif}path.on{fill:#a78bfa}
-</style></head><body><main>
-<header><h1>Maddie</h1><p id="count"></p><p>No one is you, and that is your power.</p></header>
-<svg viewBox="0 0 200 130" id="lotus" role="img"></svg><p id="prog" style="text-align:center"></p>
-<h2>Non-negotiables, every day</h2><div id="nn"></div>
-<h2>Today’s spirit check</h2><div id="habits"></div>
-<h2>Dear Maddie</h2><p>What’s on your heart today?</p><textarea id="note" rows="4" aria-label="Today’s reflection"></textarea>
-<h2>Speak like her</h2><p id="say"></p><p>Talk for one minute and record it. Play it back, swap one “um” for a pause, and try again. Then use one new word in a sentence.</p>
-<h2>Maddie’s mantras</h2><p id="mantra" style="font:400 24px Gloock,serif;color:var(--hot)"></p>
-<h2>My inspo board</h2><p>Outfits, nails, moods. Saved only on this device.</p><input type="file" id="pic" accept="image/*" multiple aria-label="Add pictures"><div id="board" style="columns:2;gap:8px;margin-top:8px"></div>
-<h2>My focus</h2><details><summary>Four small moves</summary><ul><li>Articulacy, start here: record one minute a day and replay it once</li><li>Career: finish one project, link its demo on your CV, explain it simply</li><li>Boundaries: say “Let me get back to you” before agreeing</li><li>Spirit: 10 quiet minutes at the same time each day</li></ul></details>
-<h2>Becoming her</h2><p>Week one: three daily musts and one solo date.</p><div id="bh"></div>
-<details><summary>Her habits</summary><ul><li>Not abandoning myself: keep one small promise a day and pause before saying yes</li><li>No chasing: send the message once, clearly, then do something of mine</li><li>Outgoing: one small conversation a week</li><li>Photos: take some every Sunday, post one, leave the likes alone for a few hours</li><li>Solo date every fortnight: tell someone where I’ll be, post the location after I leave</li><li>Resilience: write what happened and my next step, then take it</li><li>Aura: stand tall, speak slowly, listen well, let silence be</li><li>Alter ego: ask “What would Maddie do?”, wear my signature scent, take the first step</li></ul></details>
-<h2>Weekly check-in</h2><p>What went well?</p><textarea data-w="well" rows="2" aria-label="What went well"></textarea><p>Where did I struggle?</p><textarea data-w="hard" rows="2" aria-label="Where I struggled"></textarea><p>One focus for next week</p><textarea data-w="next" rows="2" aria-label="Next week’s focus"></textarea>
-<h2>The Maddie code</h2><details open><summary>Her circle</summary><ul><li>Be polite to everyone</li><li>Trust slowly</li><li>Keep good friends close, and treat them well too</li><li>Kind to many, close to few, loyal to myself</li></ul></details><div id="code"></div><p>My own rules</p><textarea id="mine" rows="4" aria-label="My own rules"></textarea>
-<h2>Know yourself</h2><p>My strengths</p><textarea data-k="strong" rows="3" aria-label="My strengths" placeholder="What comes naturally to me?"></textarea>
-<p>My weaknesses</p><textarea data-k="weak" rows="3" aria-label="My weaknesses" placeholder="What keeps tripping me up, and one small fix"></textarea>
-<p>What I want to improve</p><textarea data-k="improve" rows="3" aria-label="What I want to improve" placeholder="One thing, and one small step this week"></textarea>
-<h2>Career glow-up</h2><details open><summary>What to improve</summary><ul><li>Put live demo and GitHub links on your CV</li><li>Practise explaining one project in one minute</li><li>Finish one project before starting another</li><li>Apply for a few well-matched roles each week</li><li>Keep building one skill, such as APIs and JSON</li></ul></details>
-<p>My next career steps</p><textarea data-k="career" rows="4" aria-label="My next career steps"></textarea>
-<h2>2027 goals</h2><form id="f"><input type="text" id="g" placeholder="A goal for 22" aria-label="New goal"><button>Add goal</button></form><ul id="goals"></ul>
-<h2>Dream wishlist</h2><form id="wf"><input type="text" id="wi" placeholder="Something I want to buy" aria-label="Wishlist item"><button>Add wish</button></form><ul id="wish"></ul>
-<h2>Backup</h2><p>Save a copy of your entries and pictures. Keep the file private.</p><button type="button" id="bk">Save backup</button><p>Restore from a backup</p><input type="file" id="rs" accept=".json" aria-label="Restore backup">
-<h2>My background</h2><p>Choose a picture from your phone. It stays on this device.</p><input type="file" id="bg" accept="image/*" aria-label="Choose background picture"><p><button type="button" id="nobg">Remove background</button></p>
-</main><script>
-const $=i=>document.getElementById(i),now=new Date(),day=now.toLocaleDateString('en-CA');
-let s={days:{},goals:[]};try{s=JSON.parse(localStorage.maddie)||s}catch{}
-const save=()=>{try{localStorage.maddie=JSON.stringify(s)}catch{}};
-const d=s.days[day]||(s.days[day]={h:[],note:''});
-const left=Math.round((new Date(2027,0,9)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-$('count').textContent=left>0?left+' days until you turn 22':left==0?'Happy 22nd birthday!':'Your year of 22';
-const H=['Pray or sit in quiet','Read something that feeds your spirit','Write three things you’re grateful for','Move your body','Do one kind thing'];
-$('lotus').innerHTML=[-72,-36,0,36,72].map(a=>`<path transform="rotate(${a} 100 122)" d="M100 122C70 90 76 48 100 18C124 48 130 90 100 122Z" stroke="var(--bg)" stroke-width="3"/>`).join('');
-function paint(){const n=d.h.filter(Boolean).length;[...$('lotus').children].forEach((p,i)=>p.classList.toggle('on',i<n));$('prog').textContent=n==5?'Fully bloomed. That’s my girl.':n+' of 5 petals today';$('lotus').setAttribute('aria-label',n+' of 5 done')}
-H.forEach((t,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!d.h[i];c.onchange=()=>{d.h[i]=c.checked;save();paint()};l.append(c,t);$('habits').append(l)});
-$('note').value=d.note;$('note').oninput=e=>{d.note=e.target.value;save()};
-function goals(){$('goals').textContent='';s.goals.forEach((g,i)=>{const li=document.createElement('li'),c=document.createElement('input'),t=document.createElement('span'),x=document.createElement('button');c.type='checkbox';c.checked=g.done;c.setAttribute('aria-label','Done: '+g.t);c.onchange=()=>{g.done=c.checked;save();goals()};t.textContent=g.t;if(g.done)t.className='done';x.textContent='Remove';x.onclick=()=>{s.goals.splice(i,1);save();goals()};li.append(c,t,x);$('goals').append(li)})}
-$('f').onsubmit=e=>{e.preventDefault();const t=$('g').value.trim();if(t){s.goals.push({t,done:false});$('g').value='';save();goals()}};
-const Q=['Tell the story of your day with a beginning, middle and end.','Explain something you’re learning to a 10-year-old.','Introduce yourself to someone you admire.','Disagree politely with an opinion you’ve heard.','Say no to a request, warmly and clearly.','Describe your 2027 self in detail.','Recap a sermon, video or chapter in three points.'];
-$('say').textContent=Q[now.getDay()];
-const C={'Friendship':[['Show up and celebrate her wins','Say what bothered you, directly and kindly','Keep what friends tell you private'],['Don’t gossip','Don’t chase people who keep dismissing you','Don’t compete with your girls']],
-'Relationship':[['Say what you need in plain words','Be honest, even when it’s awkward','Keep your own goals, friends and time'],['Don’t play games to make him jealous','Don’t threaten to leave just to be chased','Don’t accept disrespect or control']],
-'Boundaries':[['Say “No, I can’t” without a long excuse','Pause before you say yes','Back your words with action'],['Don’t apologise for having limits','Don’t reply while you’re heated','Don’t ignore other people’s limits']],
-'Carry yourself':[['Stand tall and speak slowly','Keep promises to yourself','Dress so that you feel like you'],['Don’t shrink to be liked','Don’t tear others down','Don’t confuse loud with confident']]};
-for(const [k,v] of Object.entries(C)){const x=document.createElement('details');x.innerHTML=`<summary>${k}</summary>`+['Do','Don’t'].map((h,i)=>`<h3>${h}</h3><ul>${v[i].map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');$('code').append(x)}
-$('mine').value=s.mine||'';$('mine').oninput=e=>{s.mine=e.target.value;save()};
-if(!s.seeded){s.seeded=true;s.goals.push({t:'Become more articulate',done:false});save()}
-document.querySelectorAll('[data-k]').forEach(t=>{t.value=s[t.dataset.k]||'';t.oninput=()=>{s[t.dataset.k]=t.value;save()}});
-paint();goals();
-s.wish=s.wish||[];
-function wishes(){$('wish').textContent='';s.wish.forEach((w,i)=>{const li=document.createElement('li'),c=document.createElement('input'),t=document.createElement('span'),x=document.createElement('button');c.type='checkbox';c.checked=w.got;c.setAttribute('aria-label','Got it: '+w.t);c.onchange=()=>{w.got=c.checked;save();wishes()};t.textContent=w.t;if(w.got)t.className='done';x.textContent='Remove';x.onclick=()=>{s.wish.splice(i,1);save();wishes()};li.append(c,t,x);$('wish').append(li)})}
-$('wf').onsubmit=e=>{e.preventDefault();const t=$('wi').value.trim();if(t){s.wish.push({t,got:false});$('wi').value='';save();wishes()}};
-wishes();
-const N=['Shower','Morning skincare: cleanse, moisturise, sunscreen','Evening skincare: cleansing oil, rinse, serum, moisturiser','Body care: lotion or oil','Smell nice: deodorant and a body mist'];
-d.n=d.n||[];N.forEach((t,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!d.n[i];c.onchange=()=>{d.n[i]=c.checked;save()};l.append(c,t);$('nn').append(l)});
-const M=['I own my presence.','My standards stay, even when I miss someone.','Attention is nice. Respect is required.','I don’t beg to be chosen. I choose me.','Silence is an answer too.','My money and my goals come along wherever love goes.','Soft heart, firm no.'];
-$('mantra').textContent=M[now.getDay()];
-if(!s.mists){s.mists=true;s.wish.push({t:'Sol de Janeiro mist 71 (vanilla and macadamia)'},{t:'Sol de Janeiro mist 62 (pistachio and salted caramel)'},{t:'Stiletto nails: pink French with 3D flowers and gold beads'},{t:'Outfit: fitted pink tee, blue wide-leg jeans, brown belt'},{t:'Outfit: pink cropped cardigan and cream flared trousers'});save();wishes()}
-s.pics=s.pics||[];
-function board(){$('board').textContent='';s.pics.forEach((u,i)=>{const m=document.createElement('img');m.src=u;m.alt='Inspo picture, tap to remove';m.style.cssText='width:100%;border-radius:14px;margin-bottom:8px';let armed=0;m.onclick=()=>{if(armed){s.pics.splice(i,1);save();board()}else{armed=1;m.style.opacity=.4}};$('board').append(m)})}
-$('pic').onchange=async e=>{for(const f of e.target.files){const b=await createImageBitmap(f),k=Math.min(1,500/b.width),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);s.pics.push(c.toDataURL('image/jpeg',.7));try{localStorage.maddie=JSON.stringify(s)}catch{s.pics.pop();alert('The board is full. Tap a picture twice to remove it.');break}}e.target.value='';board()};
-board();
-function tick(){const n=new Date();let y=n.getFullYear();if(n>=new Date(y,0,10))y++;const ms=new Date(y,0,9)-n,c=$('count');
-if(ms<=0){c.textContent='Happy birthday, Maddie! 🎉';return}
-const t=Math.floor(ms/1000);c.textContent=`${Math.floor(t/86400)}d ${Math.floor(t/3600)%24}h ${Math.floor(t/60)%60}m ${t%60}s until you turn ${y-2005}`}
-$('count').style.cssText='font:400 26px Gloock,serif;color:var(--hot)';tick();setInterval(tick,1000);
-const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+6)%7).toLocaleDateString('en-CA');
-s.weeks=s.weeks||{};const w=s.weeks[mon]||(s.weeks[mon]={});
-document.querySelectorAll('[data-w]').forEach(t=>{t.value=w[t.dataset.w]||'';t.oninput=()=>{w[t.dataset.w]=t.value;save()}});
-$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='maddie-backup-'+day+'.json';a.click()};
-$('rs').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.days||!x.goals)throw 0;if(!confirm('Replace what is in Maddie with this backup?'))return;localStorage.maddie=JSON.stringify(x);location.reload()}catch{alert('That file could not be restored. Choose a Maddie backup.')}};
-const BH=[['d','Today: shower and care routine'],['d','Today: one minute of speaking practice'],['d','Today: 25 minutes on my project'],['w','This week: one solo date']];
-d.b=d.b||[];w.b=w.b||[];BH.forEach(([k,t],i)=>{const o=k=='d'?d:w,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!o.b[i];c.onchange=()=>{o.b[i]=c.checked;save()};l.append(c,t);$('bh').append(l)});
-const veil=document.createElement('div');veil.style.cssText='position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center';document.body.prepend(veil);
-function paintBg(){let u='';try{u=localStorage.maddieBg||''}catch{}veil.style.backgroundImage=u?`linear-gradient(#0f111ab8,#0f111ab8),url(${u})`:'';document.body.style.background=u?'transparent':'';document.documentElement.style.background=u?'#0f111a':''}
-$('bg').onchange=async e=>{try{const b=await createImageBitmap(e.target.files[0]),k=Math.min(1,900/b.width),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);localStorage.maddieBg=c.toDataURL('image/jpeg',.75);paintBg()}catch{alert('That picture could not be saved. Remove some inspo pictures or try a smaller one.')}e.target.value=''};
-$('nobg').onclick=()=>{try{localStorage.removeItem('maddieBg')}catch{}paintBg()};
-paintBg();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
-</script></body></html>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #24162c 0%, var(--bg) 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 80px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: -12px;
+    }
+
+    .pill-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Hero card */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(46, 30, 52, 0.9), rgba(20, 17, 29, 0.92));
+      border: 1px solid rgba(240, 98, 146, 0.22);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 4.3vw, 1.32rem);
+      color: var(--accent);
+      white-space: nowrap;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(240, 98, 146, 0.25);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Lotus Tracker */
+    .lotus-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 4px;
+    }
+
+    .lotus-svg {
+      width: 170px;
+      height: 110px;
+      overflow: visible;
+    }
+
+    .petal {
+      fill: #1f1a2b;
+      stroke: rgba(240, 98, 146, 0.28);
+      stroke-width: 1.5;
+      transition: fill 0.45s ease, filter 0.45s ease, stroke 0.45s ease;
+    }
+
+    .petal.lit {
+      fill: url(#petalGrad);
+      stroke: #ff94b8;
+      filter: drop-shadow(0 0 10px rgba(240, 98, 146, 0.55));
+    }
+
+    .lotus-meta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .streak-badge {
+      background: var(--accent-soft);
+      color: #ff94b8;
+      border: 1px solid rgba(240, 98, 146, 0.3);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* Section Headers */
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+
+    /* Non-negotiables */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .check-item:hover {
+      border-color: rgba(240, 98, 146, 0.35);
+    }
+
+    .check-item.done {
+      border-color: rgba(240, 98, 146, 0.45);
+      background: rgba(240, 98, 146, 0.08);
+    }
+
+    .check-item.done span {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .check-item input {
+      display: none;
+    }
+
+    .custom-box {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.done .custom-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .custom-box::after {
+      content: "✓";
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.18s ease;
+    }
+
+    .check-item.done .custom-box::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Dear Maddie Journal */
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .entries-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .delete-link {
+      background: none;
+      border: none;
+      color: #ff7b9c;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    /* Card container */
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    /* Mantra */
+    .mantra-card {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .mantra-card:active {
+      transform: scale(0.99);
+    }
+
+    .mantra-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .tap-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Voice recorder */
+    .recorder-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .rec-status {
+      font-size: 0.82rem;
+      color: #ff80ab;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+      height: 38px;
+    }
+
+    /* Inspo Board */
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #ff94b8;
+      border: 1px solid rgba(240, 98, 146, 0.38);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .upload-label:hover {
+      background: rgba(240, 98, 146, 0.26);
+    }
+
+    #inspoInput {
+      display: none;
+    }
+
+    .inspo-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .inspo-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      aspect-ratio: 1 / 1;
+      background: #14101c;
+    }
+
+    .inspo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inspo-del {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(12, 10, 18, 0.78);
+      color: #fff;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Focus Details */
+    details {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    summary {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.2rem;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .focus-list {
+      margin-top: 12px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
